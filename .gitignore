@@ -1,0 +1,17 @@
+# makepkg build output
+pkg/
+src/
+out/
+*.pkg.tar
+*.pkg.tar.*
+*.src.tar
+*.src.tar.*
+*.log
+
+# bare VCS clone cache when SRCDEST is unset
+/pipewire/
+
+# local editor/runtime noise
+*.swp
+*.swo
+*~
