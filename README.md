@@ -9,6 +9,19 @@ this machine:
 
 Current target: **PipeWire 1.6.12** (`extra/pipewire 1:1.6.12-1`).
 
+This package is published through the
+[ArchPackages pacman repository](https://archpackages.github.io/archrepo/)
+([source](https://github.com/ArchPackages/archrepo)). Once that repository is
+configured:
+
+```bash
+sudo pacman -S pipewire-raop
+```
+
+Related project: [ArchPackages/pa-dlna](https://github.com/ArchPackages/pa-dlna)
+packages `pa-dlna` and `python-libpulse` for DLNA streaming to the same
+receiver.
+
 ## Relationship to Arch packages
 
 Arch already ships these modules in the official `extra/pipewire-zeroconf`
@@ -85,9 +98,13 @@ pactl list short sinks
 ```
 
 The Yamaha R-N303D advertises AirPlay/RAOP (`_raop._tcp`, port 5000) and should
-appear as a RAOP sink once discovered. To tune the sender latency, add
-`raop.latency.ms` to the `libpipewire-module-raop-discover` arguments in the
-config; note classic AirPlay uses a fixed receiver/sync buffer, so this does not
-make it a low-latency real-time transport.
+appear as a RAOP sink once discovered. If the receiver has an AirPlay password
+enabled (its `_raop._tcp` TXT record shows `pw=true`), use a
+`libpipewire-module-raop-discover` `stream.rules` entry matching the receiver IP
+with `raop.password` in the `create-stream` action; otherwise authentication
+fails with `authentication required but no raop.password property was given`.
+To tune the sender latency, add `raop.latency.ms` to the module arguments; note
+classic AirPlay uses a fixed receiver/sync buffer, so this does not make it a
+low-latency real-time transport.
 
 Build with `makepkg -f`; install with `pacman -U`.
